@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annemarie Bell — Data Scientist</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F5F2ED;
+      --bg2: #EDEAE3;
+      --ink: #1A1A18;
+      --ink-soft: #5C5A54;
+      --maroon: #7A1533;
+      --maroon-light: #F2E6EA;
+      --gold: #C4993A;
+      --gold-light: #FBF3E2;
+      --line: #D8D4CC;
+      --mono: 'DM Mono', monospace;
+      --serif: 'DM Serif Display', serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(245, 242, 237, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--ink-soft);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--maroon); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 3rem 6rem 4rem;
+      border-right: 1px solid var(--line);
+    }
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--maroon);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.1s;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.25s;
+    }
+    .hero-name em { font-style: italic; color: var(--maroon); }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 480px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.4s;
+    }
+    .hero-links {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.55s;
+    }
+    .btn {
+      display: inline-flex; align-items: center;
+      padding: 0.7rem 1.5rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary { background: var(--maroon); color: var(--bg); }
+    .btn-primary:hover { background: var(--gold); color: var(--ink); }
+    .btn-outline { border: 1px solid var(--line); color: var(--ink-soft); }
+    .btn-outline:hover { border-color: var(--maroon); color: var(--maroon); }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 6rem 4rem 4rem 3rem;
+    }
+    .hero-location {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-bottom: 2rem;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.5s;
+    }
+    .hero-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.6s;
+    }
+    .hero-stat { background: var(--bg); padding: 2rem; }
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      line-height: 1;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* SECTIONS */
+    section { padding: 6rem 4rem; }
+    section:nth-child(even) { background: var(--bg2); }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--maroon);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 3rem;
+    }
+
+    /* ABOUT */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p strong { color: var(--ink); font-weight: 500; }
+    .about-aside { border-left: 2px solid var(--maroon); padding-left: 2rem; }
+    .aside-block { margin-bottom: 2.5rem; }
+    .aside-block h4 {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--maroon);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      background: var(--gold-light);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+    }
+
+    /* EXPERIENCE */
+    #experience .exp-list { display: flex; flex-direction: column; }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding: 3rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .exp-item:last-child { border-bottom: 1px solid var(--line); }
+    .exp-company { font-family: var(--serif); font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .exp-dates {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .exp-loc { font-size: 0.82rem; color: var(--ink-soft); }
+    .exp-content h3 { font-family: var(--serif); font-size: 1.3rem; margin-bottom: 1rem; }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .exp-bullets li {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.75;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--maroon);
+      font-size: 0.8rem;
+    }
+
+    /* HIGHLIGHTS */
+    #highlights .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .card { background: var(--bg2); padding: 2.5rem; transition: background 0.2s; }
+    .card:hover { background: var(--maroon-light); }
+    .card-num {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.2rem;
+    }
+    .card h3 { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 0.8rem; line-height: 1.3; }
+    .card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.75; }
+
+    /* CONTACT */
+    #contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0;
+      min-height: 60vh;
+    }
+    .contact-left {
+      padding: 6rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--bg2);
+    }
+    .contact-right {
+      background: var(--maroon);
+      padding: 6rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .contact-right .section-label { color: var(--gold); }
+    .contact-right .section-title { color: var(--bg); }
+    .contact-links { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem; }
+    .contact-link {
+      display: flex; align-items: flex-start;
+      text-decoration: none;
+      color: var(--bg);
+      font-size: 0.95rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--gold); }
+    .contact-link-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      padding: 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 5rem 1.5rem 2rem; border-right: none; border-bottom: 1px solid var(--line); }
+      .hero-right { padding: 2rem 1.5rem 4rem; }
+      section { padding: 4rem 1.5rem; }
+      #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      #highlights .card-grid { grid-template-columns: 1fr; }
+      #contact { grid-template-columns: 1fr; }
+      .contact-left, .contact-right { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">AB.dev</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#highlights">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-tag">Data Scientist & ML Engineer</p>
+      <h1 class="hero-name"><em>Annemarie</em><br>Bell</h1>
+      <p class="hero-desc">I build machine learning systems that connect to real decisions — forecasting models, production pipelines, and data tools that people actually use. Currently at General Motors, looking for what's next.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="mailto:bellanne881@gmail.com">Get in touch</a>
+        <a class="btn btn-outline" href="https://github.com/annemariebell09" target="_blank">GitHub</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/annemarie-bell/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <p class="hero-location">📍 Austin, Texas</p>
+      <div class="hero-stat-grid">
+        <div class="hero-stat">
+          <div class="hero-stat-num">3+</div>
+          <div class="hero-stat-label">Years in Production ML</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">2.5M+</div>
+          <div class="hero-stat-label">Rows Processed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">96%+</div>
+          <div class="hero-stat-label">CV Model Precision</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">B.S.</div>
+          <div class="hero-stat-label">CS · Texas A&M · 2023</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-label">About</div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a data scientist with 3+ years of experience building production machine learning systems and analytics tools. I hold a <strong>B.S. in Computer Science from Texas A&M</strong> and have spent my career at General Motors, working across the full data science lifecycle — from wrangling large-scale datasets through to shipping dashboards and presenting findings to business stakeholders.</p>
+        <p>I'm at a stage in my career where I'm looking to <strong>grow deliberately</strong> — taking on harder problems, expanding my technical toolkit, and working in environments that challenge me. I care about doing work that connects to real outcomes, and I bring curiosity and attention to detail whether I'm building a forecasting model or iterating on a tool based on stakeholder feedback.</p>
+        <p>I'm looking for a company where I can <strong>contribute meaningfully from day one and keep developing over the long run.</strong></p>
+      </div>
+      <div class="about-aside reveal">
+        <div class="aside-block">
+          <h4>Languages</h4>
+          <div class="skill-tags">
+            <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">C++</span><span class="tag">JavaScript</span>
+          </div>
+        </div>
+        <div class="aside-block">
+          <h4>ML & Analytics</h4>
+          <div class="skill-tags">
+            <span class="tag">XGBoost</span><span class="tag">LSTM</span><span class="tag">SARIMAX</span><span class="tag">Prophet</span><span class="tag">YOLOv5</span><span class="tag">PyTorch</span><span class="tag">scikit-learn</span><span class="tag">Pandas</span><span class="tag">NumPy</span>
+          </div>
+        </div>
+        <div class="aside-block">
+          <h4>Tools & Platforms</h4>
+          <div class="skill-tags">
+            <span class="tag">Azure</span><span class="tag">Databricks</span><span class="tag">Power BI</span><span class="tag">Dash</span><span class="tag">Figma</span><span class="tag">Git</span><span class="tag">Confluence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-label">Experience</div>
+    <div class="section-title reveal">Where I've worked</div>
+    <div class="exp-list">
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-company">General Motors</div>
+          <div class="exp-dates">May 2023 — Present</div>
+          <div class="exp-loc">Austin, TX</div>
+        </div>
+        <div class="exp-content">
+          <h3>AI/ML Data Scientist</h3>
+          <ul class="exp-bullets">
+            <li>Owned the full ML lifecycle for a 90-day wholesale vehicle volume forecasting system — from problem framing and feature engineering through training, evaluation, deployment, and monitoring — using a hybrid LSTM/SARIMAX/Prophet ensemble trained on 2.5M+ row datasets in Databricks.</li>
+            <li>Evaluated and compared SARIMAX, LSTM, and Prophet models across held-out validation sets before selecting an ensemble approach, using performance metrics to drive the final architecture decision.</li>
+            <li>Productionized an XGBoost classifier to predict vehicle purchasing behavior in a target international market, owning the pipeline from data processing through deployment and ongoing evaluation.</li>
+            <li>Built a Power BI observability layer tied to the production forecast model, surfacing degradation signals and reducing time spent diagnosing model issues.</li>
+            <li>Designed and shipped an Azure Dash web application for the finance and portfolio planning team, translating a complex planning problem into a production tool for scenario building and optimization.</li>
+            <li>Conducted multiple rounds of stakeholder feedback sessions on dashboard prototypes, iterating on design and functionality based on engagement before finalizing the production tool.</li>
+            <li>Partnered cross-functionally with finance, planning, and engineering stakeholders to define requirements and deliver ML-powered tools that replaced manual workflows.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-company">General Motors</div>
+          <div class="exp-dates">May 2022 — Aug 2022</div>
+          <div class="exp-loc">Austin, TX</div>
+        </div>
+        <div class="exp-content">
+          <h3>Software Engineer Intern</h3>
+          <ul class="exp-bullets">
+            <li>Built and deployed a real-time computer vision inference pipeline using YOLOv5 for vehicle detection and classification, achieving 96%+ precision across 12 categories — end-to-end from model training through production deployment.</li>
+            <li>Improved system throughput by implementing batch processing and GPU acceleration, enabling the pipeline to handle concurrent image and video streams at scale.</li>
+            <li>Improved vehicle color classification accuracy by applying unsupervised clustering to refine category boundaries and streamline data labeling workflows.</li>
+            <li>Built modular data preprocessing and feature engineering pipelines that standardized experiment setup across the team, reducing inconsistency and accelerating model iteration.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="highlights">
+    <div class="section-label">Project Highlights</div>
+    <div class="section-title reveal">Things I've built</div>
+    <div class="card-grid">
+      <div class="card reveal">
+        <div class="card-num">01</div>
+        <h3>90-Day Wholesale Forecasting System</h3>
+        <p>Hybrid LSTM/SARIMAX/Prophet ensemble forecasting wholesale vehicle volume. Trained on 2.5M+ rows in Databricks, deployed to production with a Power BI monitoring layer.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">02</div>
+        <h3>Real-Time Computer Vision Pipeline</h3>
+        <p>YOLOv5-based vehicle detection and classification pipeline achieving 96%+ precision across 12 categories. Built end-to-end from model training through GPU-accelerated production deployment.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">03</div>
+        <h3>International Market Buying Predictor</h3>
+        <p>XGBoost classifier predicting vehicle purchasing behavior in a target international market, informing regional sales and go-to-market strategy.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">04</div>
+        <h3>Portfolio Planning Web App</h3>
+        <p>Azure Dash application for the GM finance team — wireframed in Figma, shipped to production — covering scenario building, portfolio analysis, and optimization in a single tool.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">05</div>
+        <h3>Forecast Analytics Dashboard</h3>
+        <p>Power BI observability layer connected to the production forecasting model, giving business stakeholders a self-serve view of model performance and error patterns.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">06</div>
+        <h3>Modular ML Feature Pipelines</h3>
+        <p>Standardized data preprocessing and feature engineering infrastructure that made ML experiments reproducible across the team and accelerated iteration cycles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-left reveal">
+      <div class="section-label">Education</div>
+      <div class="section-title">Texas A&M<br>University</div>
+      <p style="color: var(--ink-soft); font-size: 1rem; line-height: 1.8;">
+        B.S. Computer Science<br>Class of 2023<br>College Station, TX
+      </p>
+    </div>
+    <div class="contact-right">
+      <div class="section-label">Contact</div>
+      <div class="section-title">Let's talk.</div>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:bellanne881@gmail.com">
+          <div><div class="contact-link-label">Email</div>bellanne881@gmail.com</div>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/annemarie-bell/" target="_blank">
+          <div><div class="contact-link-label">LinkedIn</div>linkedin.com/in/annemarie-bell</div>
+        </a>
+        <a class="contact-link" href="https://github.com/annemariebell09" target="_blank">
+          <div><div class="contact-link-label">GitHub</div>github.com/annemariebell09</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 Annemarie Bell · Built for GitHub Pages</footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
